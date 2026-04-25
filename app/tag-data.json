@@ -1,8 +1,9 @@
 {
-  "llm": 1,
-  "development": 1,
+  "llm": 2,
+  "ai": 1,
+  "tutorial": 1,
   "azure": 1,
   "certification": 1,
   "tips": 1,
-  "tutorial": 1
+  "development": 1
 }
