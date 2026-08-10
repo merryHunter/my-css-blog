@@ -13,6 +13,7 @@ import PostHogPageView from '@/components/PostHogPageView'
 import { PostHogProvider } from '@/components/PostHogProvider'
 import siteMetadata from '@/data/siteMetadata'
 import { ThemeProviders } from './theme-providers'
+import { SpeedInsights } from '@vercel/speed-insights/next'
 import { Metadata } from 'next'
 
 const space_grotesk = Space_Grotesk({
@@ -117,6 +118,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               <Footer />
             </SectionContainer>
           </PostHogProvider>
+          <SpeedInsights />
         </ThemeProviders>
       </body>
     </html>
