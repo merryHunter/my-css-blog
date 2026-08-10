@@ -35,9 +35,10 @@ const siteMetadata = {
     //   src: '', // e.g. https://plausible.my-domain.com/js/script.js
     // },
     // simpleAnalytics: {},
-    // posthogAnalytics: {
-    //   posthogProjectApiKey: '', // e.g. 123e4567-e89b-12d3-a456-426614174000
-    // },
+    posthogAnalytics: {
+      posthogProjectApiKey: process.env.NEXT_PUBLIC_POSTHOG_KEY,
+      apiHost: process.env.NEXT_PUBLIC_POSTHOG_HOST || 'https://us.i.posthog.com',
+    },
     googleAnalytics: {
       googleAnalyticsId: 'G-HSHSQC7HBK', // e.g. G-XXXXXXX
     },

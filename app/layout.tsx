@@ -3,11 +3,14 @@ import 'pliny/search/algolia.css'
 import 'remark-github-blockquote-alert/alert.css'
 
 import { Space_Grotesk } from 'next/font/google'
+import { Suspense } from 'react'
 import { Analytics, AnalyticsConfig } from 'pliny/analytics'
 import { SearchProvider, SearchConfig } from 'pliny/search'
 import Header from '@/components/Header'
 import SectionContainer from '@/components/SectionContainer'
 import Footer from '@/components/Footer'
+import PostHogPageView from '@/components/PostHogPageView'
+import { PostHogProvider } from '@/components/PostHogProvider'
 import siteMetadata from '@/data/siteMetadata'
 import { ThemeProviders } from './theme-providers'
 import { Metadata } from 'next'
@@ -60,6 +63,8 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   const basePath = process.env.BASE_PATH || ''
+  const analytics = siteMetadata.analytics ?? {}
+  const { posthogAnalytics, ...plinyAnalytics } = analytics
 
   return (
     <html
@@ -96,14 +101,22 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <link rel="alternate" type="application/rss+xml" href={`${basePath}/feed.xml`} />
       <body className="bg-white pl-[calc(100vw-100%)] text-black antialiased dark:bg-gray-950 dark:text-white">
         <ThemeProviders>
-          <Analytics analyticsConfig={siteMetadata.analytics as AnalyticsConfig} />
-          <SectionContainer>
-            <SearchProvider searchConfig={siteMetadata.search as SearchConfig}>
-              <Header />
-              <main className="mb-auto">{children}</main>
-            </SearchProvider>
-            <Footer />
-          </SectionContainer>
+          <Analytics analyticsConfig={plinyAnalytics as AnalyticsConfig} />
+          <PostHogProvider
+            apiKey={posthogAnalytics?.posthogProjectApiKey}
+            apiHost={posthogAnalytics?.apiHost}
+          >
+            <Suspense fallback={null}>
+              <PostHogPageView />
+            </Suspense>
+            <SectionContainer>
+              <SearchProvider searchConfig={siteMetadata.search as SearchConfig}>
+                <Header />
+                <main className="mb-auto">{children}</main>
+              </SearchProvider>
+              <Footer />
+            </SectionContainer>
+          </PostHogProvider>
         </ThemeProviders>
       </body>
     </html>
